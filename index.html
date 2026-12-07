@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore artificial intelligence and natural language processing at SLSU in this academic design prototype."><meta name="theme-color" content="#0B1D3A"><title>BS AI–NLP | Southern Leyte State University</title><link rel="icon" href="assets/images/breakpoint-logo.webp" type="image/webp"><link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script>
+</head>
+<body class="home-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+<div class="header-inner wrap">
+  <a class="brand" href="index.html" aria-label="SLSU BS AI–NLP home"><img src="assets/images/slsu-logo.webp" alt="Southern Leyte State University" width="790" height="180"></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-label">Menu</span><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+<nav id="main-nav" class="main-nav" aria-label="Main navigation"><a href="#home" data-nav="home" aria-current="page">Home</a><a href="#program" data-nav="program">About the Program</a><a href="#curriculum" data-nav="curriculum">Curriculum</a><a href="#careers" data-nav="careers">Careers</a><a href="about.html" data-nav="about">About Us</a><span class="nav-indicator" aria-hidden="true"></span><a class="nav-apply" href="#admission">Apply Now <span aria-hidden="true">↗</span></a>
+</nav>
+ 
+</div>
+<div class="scroll-track" aria-hidden="true"><span id="scroll-progress"></span>
+</div>
+</header>
+<main id="main">
+<section class="hero wrap" id="home" aria-labelledby="hero-title">
+<div class="hero-copy">
+<div class="hero-kicker"><span class="blue-square"></span> <span>Bachelor of Science in Artificial Intelligence</span>
+</div>
+ 
+<h1 id="hero-title"><span class="mask"><span>Where Language</span></span><span class="mask"><span>Meets <em class="intelligence">Intelligence<span class="token-flash" aria-hidden="true">[ intell · igence ]</span></em>.</span></span>
+</h1>
+ 
+<p class="hero-major">Major in Natural Language Processing
+</p>
+<p class="hero-description">Learn to build intelligent systems that understand, interpret, and generate human language. Discover the future of AI at Southern Leyte State University.
+</p>
+ 
+<div class="hero-actions"><a class="button primary" href="#program">Explore the Program <span aria-hidden="true">→</span></a><a class="button secondary" href="#admission">Admission Information <span aria-hidden="true">↗</span></a>
+</div>
+ 
+<div class="hero-note"><span class="small-line"></span><span>Human language. Intelligent technology.</span>
+</div>
+</div>
+ 
+<div class="hero-visual">
+<div class="hero-image"><img src="assets/images/student-model.webp" alt="Student in formal attire holding a laptop" width="1122" height="1402" fetchpriority="high">
+</div>
+<div class="image-index"><span>BS AI–NLP</span><span>01 / 06</span>
+</div>
+<svg class="hero-circuit" viewBox="0 0 210 150" fill="none" aria-hidden="true"><path d="M2 148H70L115 103H170V30H208M96 148L145 99V62L178 29"/><circle cx="208" cy="30" r="3"/><circle cx="178" cy="29" r="3"/><circle cx="2" cy="148" r="3"/>
+</svg>
+<div class="visual-caption"><span>01 — The next generation</span><span>Human × Machine</span>
+</div>
+</div>
+</section>
+<div class="section-index wrap"><span>Explore the discipline</span><a href="#program" aria-label="Scroll to program overview">Scroll to discover ↓</a>
+</div>
+<section id="program" class="section program-section wrap" aria-labelledby="program-title">
+<div class="section-tag"><span>01</span> / The program
+</div>
+<div class="program-grid">
+<div>
+<h2 id="program-title" class="section-heading reveal">Intelligence<br><em>Beyond Words.</em>
+</h2>
+<div class="program-logo reveal-image"><img src="assets/images/program-logo.webp" width="2048" height="682" alt="SLSU BS AI–NLP Artificial Intelligence Natural Language Processing logo" loading="lazy">
+</div>
+</div>
+<div class="program-copy">
+<p class="lead">Language is how people connect. Artificial intelligence is changing how technology understands those connections.
+</p>
+<p>BS AI–NLP brings together computer science, artificial intelligence, and language technology. Explore how intelligent systems learn from data and interact with human communication, from everyday conversations to multilingual applications.
+</p>
+<a class="text-link" href="#curriculum">Discover what you will learn <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+<section id="experience" class="section nlp-section" aria-labelledby="nlp-title">
+<div class="wrap">
+<div class="section-tag"><span>02</span> / Interactive experience
+</div>
+<div class="section-intro">
+<h2 id="nlp-title" class="section-heading reveal">How Machines<br><em>Understand Language.</em>
+</h2>
+<p>Try a small language-processing example. Select a sentence and follow how it is separated into tokens, then interpreted.
+</p>
+</div>
+ 
+<div class="nlp-demo">
+<div class="sample-row"><label for="sentence-select">Choose a sentence</label><select id="sentence-select"><option value="0">Artificial intelligence understands language.</option><option value="1">Maayong buntag!</option><option value="2">Technology connects people.</option></select><span class="demo-label"><span class="blue-square"></span> Interactive demo</span>
+</div>
+<div class="pipeline" id="pipeline">
+<svg class="pipeline-lines" viewBox="0 0 1000 180" preserveAspectRatio="none" aria-hidden="true"><path d="M275 89H335L370 55H400 M600 89H660L695 55H725"/><circle cx="275" cy="89" r="4"/><circle cx="600" cy="89" r="4"/>
+</svg>
+<div class="stage">
+<div class="stage-label"><span>01</span> Input
+</div>
+<p id="nlp-input">Artificial intelligence understands language.
+</p>
+<small>Human language</small>
+</div>
+<div class="stage">
+<div class="stage-label"><span>02</span> Process
+</div>
+<div id="nlp-tokens" class="tokens"><span>Artificial</span><span>intelligence</span><span>understands</span><span>language</span><span>.</span>
+</div>
+<small>Illustrative word tokens</small>
+</div>
+<div class="stage output-stage">
+<div class="stage-label"><span>03</span> Output
+</div>
+<p id="nlp-output" aria-live="polite">AI can interpret human language.
+</p>
+<small id="nlp-meta">English · Statement</small>
+</div>
+</div>
+<p class="demo-note">Illustrative demonstration only. The interpretations are predefined, not generated by a real AI model.
+</p>
+<noscript>
+<p>Enable JavaScript to switch between examples.
+</p>
+</noscript>
+</div>
+</div>
+</section>
+<section id="curriculum" class="section wrap" aria-labelledby="curriculum-title">
+<div class="section-tag"><span>03</span> / Areas of study
+</div>
+<div class="section-intro">
+<h2 id="curriculum-title" class="section-heading reveal">Learn the Science<br><em>Behind Intelligence.</em>
+</h2>
+<p>Six core learning areas bring computing, language, and responsible innovation together. These are illustrative program pillars, not an official course checklist.
+</p>
+</div>
+<div class="curriculum-grid">
+<div class="pillar-list">
+<details class="pillar" data-pillar="0" open><summary><span class="pillar-num">01</span><span>AI Fundamentals</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="pillar-content">
+<p>Explore the principles of intelligent systems, problem solving, search, and knowledge representation.
+</p>
+</div>
+</details>
+<details class="pillar" data-pillar="1" ><summary><span class="pillar-num">02</span><span>Machine Learning</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="pillar-content">
+<p>Learn how algorithms identify patterns, train on data, and evaluate predictions using meaningful metrics.
+</p>
+</div>
+</details>
+<details class="pillar" data-pillar="2" ><summary><span class="pillar-num">03</span><span>Natural Language Processing</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="pillar-content">
+<p>Study how computers process text, represent meaning, and work with multilingual human communication.
+</p>
+</div>
+</details>
+<details class="pillar" data-pillar="3" ><summary><span class="pillar-num">04</span><span>Deep Learning</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="pillar-content">
+<p>Explore neural networks and the representations that enable systems to learn complex patterns.
+</p>
+</div>
+</details>
+<details class="pillar" data-pillar="4" ><summary><span class="pillar-num">05</span><span>Generative AI and Large Language Models</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="pillar-content">
+<p>Examine language generation, transformer-based models, their applications, limitations, and evaluation.
+</p>
+</div>
+</details>
+<details class="pillar" data-pillar="5" ><summary><span class="pillar-num">06</span><span>Responsible AI and Ethics</span><span class="plus" aria-hidden="true"></span></summary>
+<div class="pillar-content">
+<p>Consider fairness, privacy, transparency, and the human consequences of designing intelligent technology.
+</p>
+</div>
+</details>
+</div>
+<div class="curriculum-art" aria-hidden="true">
+<div class="art-top"><span>FIELD NOTES / AI–NLP</span><span id="art-index">01 — 06</span>
+</div>
+<svg id="pillar-art" viewBox="0 0 400 270" role="presentation"><g id="art-shapes"></g>
+</svg>
+<div class="art-bottom"><span id="art-title">AI Fundamentals</span><span>Conceptual illustration</span>
+</div>
+</div>
+</div>
+</section>
+<section id="careers" class="section career-section" aria-labelledby="careers-title">
+<div class="wrap">
+<div class="section-tag"><span>04</span> / Career pathways
+</div>
+<div class="section-intro">
+<h2 id="careers-title" class="section-heading reveal">Your Future in<br><em>Artificial Intelligence.</em>
+</h2>
+<p>Explore possible roles across technology, research, and language-focused applications.
+</p>
+</div>
+<div class="career-grid">
+<div class="career-list">
+<div class="career-item"><button class="career-button" type="button" data-career="0" aria-pressed="true"><span class="career-num">01</span><span>AI Engineer</span><span aria-hidden="true">→</span></button>
+<div class="career-fallback">
+<p>Design and integrate intelligent systems that address practical problems.
+</p>
+<p>Python · AI system design · Evaluation
+</p>
+</div>
+</div>
+<div class="career-item"><button class="career-button" type="button" data-career="1" aria-pressed="false"><span class="career-num">02</span><span>NLP Engineer</span><span aria-hidden="true">→</span></button>
+<div class="career-fallback">
+<p>Build language-focused applications for text analysis, translation, and conversational interfaces.
+</p>
+<p>Text processing · NLP · Model evaluation
+</p>
+</div>
+</div>
+<div class="career-item"><button class="career-button" type="button" data-career="2" aria-pressed="false"><span class="career-num">03</span><span>Machine Learning Engineer</span><span aria-hidden="true">→</span></button>
+<div class="career-fallback">
+<p>Develop and maintain learning systems that make predictions from data.
+</p>
+<p>Python · Data pipelines · Model deployment
+</p>
+</div>
+</div>
+<div class="career-item"><button class="career-button" type="button" data-career="3" aria-pressed="false"><span class="career-num">04</span><span>AI Application Developer</span><span aria-hidden="true">→</span></button>
+<div class="career-fallback">
+<p>Create usable software that incorporates AI capabilities into real products.
+</p>
+<p>Software development · APIs · User experience
+</p>
+</div>
+</div>
+<div class="career-item"><button class="career-button" type="button" data-career="4" aria-pressed="false"><span class="career-num">05</span><span>Language Technology Researcher</span><span aria-hidden="true">→</span></button>
+<div class="career-fallback">
+<p>Investigate how computers can better represent and interpret human language, including multilingual contexts.
+</p>
+<p>Linguistics · Experiment design · Research
+</p>
+</div>
+</div>
+<div class="career-item"><button class="career-button" type="button" data-career="5" aria-pressed="false"><span class="career-num">06</span><span>Data Scientist</span><span aria-hidden="true">→</span></button>
+<div class="career-fallback">
+<p>Explore data, develop analytical models, and communicate findings to support decisions.
+</p>
+<p>Statistics · Data visualization · Machine learning
+</p>
+</div>
+</div>
+</div>
+<article class="career-detail" id="career-detail" aria-live="polite">
+<div class="career-detail-top"><span>Career profile</span><span id="career-count">01 / 06</span>
+</div>
+<div class="career-symbol" aria-hidden="true">↗
+</div>
+<h3 id="career-name">AI Engineer
+</h3>
+<p id="career-description">Design and integrate intelligent systems that address practical problems.
+</p>
+<div class="skills-label">Relevant skills
+</div>
+<p id="career-skills">Python · AI system design · Evaluation
+</p>
+</article>
+</div>
+</div>
+</section>
+<section id="admission" class="admission-section" aria-labelledby="admission-title">
+<div class="wrap admission-grid">
+<div>
+<div class="section-tag"><span>05</span> / Your next chapter
+</div>
+<h2 id="admission-title" class="section-heading reveal">Start Building<br><em>the Future.</em>
+</h2>
+</div>
+<div>
+<p>Curious about the possibilities of artificial intelligence and language technology? Explore the BS AI–NLP program and take the first step toward your academic journey.
+</p>
+<a class="button light" href="#admission-info" data-admission>View Admission Information <span aria-hidden="true">↗</span></a>
+<p class="admission-note">Academic campaign prototype · No enrollment submissions
+</p>
+</div>
+</div>
+<div id="admission-info" class="wrap admission-fallback">
+<h3>Illustrative admission information
+</h3>
+<p>Possible documents: application form, school records, proof of graduation, and identification. Confirm actual requirements with the university.
+</p>
+<a href="https://www.southernleytestateu.edu.ph/index.php/en/">Visit the official university website ↗</a>
+</div>
+</section>
+<dialog id="admission-dialog" aria-labelledby="dialog-title">
+<div class="dialog-top"><span>BS AI–NLP / Admission</span><button type="button" class="dialog-close" aria-label="Close admission information">×</button>
+</div>
+<h2 id="dialog-title">Your next chapter.
+</h2>
+<p>Illustrative admission requirements for this academic prototype:
+</p>
+<ul>
+<li>Completed application form
+</li>
+<li>School records and proof of graduation
+</li>
+<li>Valid identification and supporting documents
+</li>
+</ul>
+<div class="qr-area">
+<div class="qr-placeholder" aria-label="QR code placeholder, not scannable"><span>QR</span>
+</div>
+<p><strong>QR code placeholder</strong><br>Replace with a verified official admission QR code when available.
+</p>
+</div>
+<p class="dialog-note">Confirm current requirements with SLSU. This website does not accept applications or personal information.
+</p>
+<a class="button primary" href="https://www.southernleytestateu.edu.ph/index.php/en/">Official university website <span aria-hidden="true">↗</span></a>
+</dialog>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-identity"><img class="footer-university" src="assets/images/slsu-logo.webp" alt="Southern Leyte State University" width="790" height="180">
+<p>Bachelor of Science in Artificial Intelligence<br>Major in Natural Language Processing
+</p>
+<a class="text-link" href="https://www.southernleytestateu.edu.ph/index.php/en/">Official university website <span aria-hidden="true">↗</span></a>
+</div>
+ 
+<div class="footer-links">
+<h2>Explore
+</h2>
+<a href="index.html#program">The program</a><a href="index.html#curriculum">Curriculum</a><a href="index.html#careers">Careers</a><a href="index.html#admission">Admission information</a>
+</div>
+ 
+<div class="footer-agency">
+<h2>Creative direction
+</h2>
+<a href="about.html" class="agency-lockup"><img src="assets/images/breakpoint-logo.webp" alt="BREAKPOINT logo" width="1254" height="1254"><span>BREAKPOINT<small>Creative Design Agency</small></span><span aria-hidden="true">↗</span></a><a class="text-link" href="about.html">Meet the team <span aria-hidden="true">→</span></a>
+</div>
+</div>
+ 
+<div class="footer-bottom">
+<p>Academic design prototype. Not an official admissions service.
+</p>
+<p>Designed by BREAKPOINT.
+</p>
+<a href="#top" aria-label="Back to top">Back to top ↑</a>
+</div>
+ 
+</div>
+</footer>
+</body>
+</html>

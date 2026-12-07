@@ -1,0 +1,1 @@
+This project uses a system font stack (Inter or Manrope if installed, then Segoe UI or Arial; Georgia for editorial headings). No external font requests or font binaries are required. To add a licensed self-hosted typeface, place its WOFF2 file here and add an @font-face rule in css/style.css.
