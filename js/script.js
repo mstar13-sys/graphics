@@ -9,7 +9,7 @@
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Signature Hero Opening Sequence (< 1.5s, non-blocking)
+     1. Subtle Hero Entrance (Non-blocking, Reduced-Motion Safe)
      ------------------------------------------------------------------------ */
   function initHeroEntrance() {
     if (prefersReducedMotion) return;
@@ -17,64 +17,16 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         document.documentElement.classList.add("hero-anim-ready");
-        runHeroTokenSequence();
       });
     });
   }
 
-  function runHeroTokenSequence() {
-    const accentWord = document.getElementById("heroAccentWord");
-    const tokenStream = document.getElementById("heroTokenStream");
-    if (!accentWord || !tokenStream) return;
-
-    const tokens = ["[ lang ]", "[ token ]", "[ vector ]", "[ parse ]"];
-    accentWord.style.opacity = "0";
-    tokenStream.style.opacity = "1";
-
-    let step = 0;
-    const stepDuration = 125;
-
-    function nextToken() {
-      if (step < tokens.length) {
-        tokenStream.textContent = tokens[step];
-        if (typeof tokenStream.animate === "function") {
-          tokenStream.animate(
-            [
-              { opacity: 0.35, transform: "translateY(4px)" },
-              { opacity: 1, transform: "translateY(0)" }
-            ],
-            { duration: 110, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-          );
-        }
-        step += 1;
-        window.setTimeout(nextToken, stepDuration);
-      } else {
-        tokenStream.style.opacity = "0";
-        tokenStream.textContent = "";
-        accentWord.style.opacity = "1";
-        if (typeof accentWord.animate === "function") {
-          accentWord.animate(
-            [
-              { opacity: 0, transform: "translateY(8px)" },
-              { opacity: 1, transform: "translateY(0)" }
-            ],
-            { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
-          );
-        }
-      }
-    }
-
-    // Begin token sequence immediately after headline line 2 enters
-    window.setTimeout(nextToken, 420);
-  }
-
   /* ------------------------------------------------------------------------
-     2. Sticky Header, Scroll Progress Bar & Subtle Hero Parallax
+     2. Sticky Header & Scroll Progress Bar
      ------------------------------------------------------------------------ */
   function initScrollSystem() {
     const header = document.getElementById("siteHeader");
     const progressBar = document.getElementById("scrollProgressBar");
-    const parallaxTarget = document.getElementById("heroParallaxTarget");
 
     let ticking = false;
 
@@ -89,14 +41,6 @@
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
         progressBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
-      }
-
-      if (parallaxTarget && !prefersReducedMotion && window.innerWidth > 960) {
-        const clamped = Math.min(scrollY, 720);
-        const offsetY = clamped * 0.045;
-        parallaxTarget.style.transform = "translate3d(0, " + offsetY.toFixed(2) + "px, 0)";
-      } else if (parallaxTarget) {
-        parallaxTarget.style.transform = "";
       }
 
       ticking = false;

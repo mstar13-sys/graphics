@@ -49,7 +49,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn--nav" data-open-admission-modal>Enroll Now</button>
+        <button type="button" class="btn btn--nav" data-open-admission-modal>Apply Now</button>
         <button
           type="button"
           class="menu-toggle"
@@ -83,7 +83,7 @@
         <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
       </ul>
       <div class="mobile-drawer__footer">
-        <button type="button" class="btn btn--primary btn--full" data-open-admission-modal data-close-menu>Enroll Now</button>
+        <button type="button" class="btn btn--primary btn--full" data-open-admission-modal data-close-menu>Apply Now</button>
         <p class="mobile-drawer__meta">Bachelor of Science in Artificial Intelligence<br>Major in Natural Language Processing</p>
       </div>
     </nav>
@@ -91,49 +91,50 @@
 
   <main id="main-content">
     <!-- =================================================================
-         HERO SECTION — Editorial Split Composition
+         HERO SECTION — Full-Width Institutional Campus Composition
     ================================================================== -->
     <section class="hero" id="hero" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <!-- Left Column: Editorial Typography & CTAs -->
+      <div class="hero-media" aria-hidden="true">
+        <img
+          src="assets/images/slsu-campus.jpg"
+          alt=""
+          class="hero-media__img"
+          width="1024"
+          height="768"
+          fetchpriority="high"
+        >
+        <div class="hero-media__overlay"></div>
+      </div>
+
+      <div class="container hero-container">
         <div class="hero-content">
-          <div class="hero-kicker hero-stagger-meta">
+          <div class="hero-kicker hero-fade-in">
             <span class="kicker-rule" aria-hidden="true"></span>
             <p class="kicker-text">Bachelor of Science in Artificial Intelligence</p>
           </div>
 
-          <h1 class="hero-title" id="hero-heading">
-            <span class="mask-line">
-              <span class="mask-line__inner hero-line-1">Where Language</span>
-            </span>
-            <span class="mask-line">
-              <span class="mask-line__inner hero-line-2">
-                Meets
-                <span class="hero-accent-wrap">
-                  <span class="hero-token-stream" id="heroTokenStream" aria-hidden="true"></span>
-                  <span class="hero-accent" id="heroAccentWord">Intelligence.</span>
-                </span>
-              </span>
-            </span>
+          <h1 class="hero-title hero-fade-in hero-fade-in--delay-1" id="hero-heading">
+            <span class="hero-title__line">Where Language</span>
+            <span class="hero-title__line">Meets <span class="hero-accent">Intelligence.</span></span>
           </h1>
 
-          <p class="hero-description hero-stagger-copy">
+          <p class="hero-description hero-fade-in hero-fade-in--delay-2">
             Learn to build intelligent systems that understand, interpret, and generate human language. Discover the future of AI at Southern Leyte State University.
           </p>
 
-          <div class="hero-actions hero-stagger-cta">
-            <a href="#program-overview" class="btn btn--primary">
+          <div class="hero-actions hero-fade-in hero-fade-in--delay-3">
+            <a href="#program-overview" class="btn btn--primary hero-btn">
               <span>Explore the Program</span>
               <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
               </svg>
             </a>
-            <button type="button" class="btn btn--outline" data-open-admission-modal>
+            <button type="button" class="btn btn--outline hero-btn" data-open-admission-modal>
               <span>Admission Information</span>
             </button>
           </div>
 
-          <dl class="hero-degree-meta hero-stagger-cta">
+          <dl class="hero-degree-meta hero-fade-in hero-fade-in--delay-4">
             <div class="degree-meta-item">
               <dt>Degree Program</dt>
               <dd>Bachelor of Science in Artificial Intelligence</dd>
@@ -143,46 +144,6 @@
               <dd>Major in Natural Language Processing (BS AI–NLP)</dd>
             </div>
           </dl>
-        </div>
-
-        <!-- Right Column: Editorial Student Model Framing -->
-        <div class="hero-visual">
-          <div class="hero-composition" id="heroParallaxTarget">
-            <!-- Architectural SVG Circuit Trace (inspired by BS AI-NLP logo geometry) -->
-            <svg class="hero-circuit" viewBox="0 0 520 620" fill="none" aria-hidden="true">
-              <path class="circuit-path" d="M24 96 H72 L96 72 V24" stroke="#2563EB" stroke-width="1.25"/>
-              <circle class="circuit-node" cx="96" cy="24" r="4.5" stroke="#2563EB" stroke-width="1.5" fill="#FFFFFF"/>
-              <path class="circuit-path circuit-path--delay" d="M496 472 V544 L468 572 H390" stroke="#0B1D3A" stroke-width="1.25"/>
-              <circle class="circuit-node circuit-node--delay" cx="390" cy="572" r="4.5" stroke="#0B1D3A" stroke-width="1.5" fill="#FFFFFF"/>
-              <path class="circuit-path circuit-path--delay-2" d="M496 144 H462 L444 126" stroke="#2563EB" stroke-width="1.25"/>
-              <circle class="circuit-node circuit-node--delay-2" cx="444" cy="126" r="3.5" fill="#2563EB"/>
-            </svg>
-
-            <!-- Offset Geometric Frame -->
-            <div class="hero-frame-offset" aria-hidden="true"></div>
-
-            <!-- Model Image with Architectural Clip-Path Reveal -->
-            <figure class="hero-figure">
-              <div class="hero-image-mask" id="heroImageMask">
-                <img
-                  src="assets/images/student-model.png"
-                  alt="Southern Leyte State University BS AI–NLP student holding a laptop"
-                  class="hero-portrait"
-                  width="819"
-                  height="1024"
-                  fetchpriority="high"
-                >
-              </div>
-              <figcaption class="hero-plaque hero-stagger-cta">
-                <span class="hero-plaque__code">BS AI–NLP</span>
-                <span class="hero-plaque__divider" aria-hidden="true"></span>
-                <span class="hero-plaque__text">
-                  <strong>Natural Language Processing</strong>
-                  <span>Southern Leyte State University</span>
-                </span>
-              </figcaption>
-            </figure>
-          </div>
         </div>
       </div>
     </section>
