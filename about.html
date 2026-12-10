@@ -49,7 +49,7 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn--nav" data-open-admission-modal>Apply Now</button>
+        <button type="button" class="btn btn--nav" data-open-admission-modal>Enroll Now</button>
         <button
           type="button"
           class="menu-toggle"
@@ -83,7 +83,7 @@
         <li><a href="about.html" class="mobile-nav-link is-active" aria-current="page" data-close-menu>About Us</a></li>
       </ul>
       <div class="mobile-drawer__footer">
-        <button type="button" class="btn btn--primary btn--full" data-open-admission-modal data-close-menu>Apply Now</button>
+        <button type="button" class="btn btn--primary btn--full" data-open-admission-modal data-close-menu>Enroll Now</button>
         <p class="mobile-drawer__meta">BREAKPOINT Creative Design Agency<br>Where Logic Meets Creativity</p>
       </div>
     </nav>
@@ -344,13 +344,15 @@
   </main>
 
   <!-- =================================================================
-       FORMAL INSTITUTIONAL FOOTER
+       INSTITUTIONAL EDITORIAL FOOTER
   ================================================================== -->
-  <footer class="site-footer">
+  <footer class="site-footer" aria-label="Site footer">
     <div class="container">
+      <!-- Layer 01: Three-Region Institutional Composition -->
       <div class="footer-top">
+        <!-- Region A: Institutional Identity -->
         <div class="footer-brand">
-          <a href="index.html" class="footer-slsu-link" aria-label="Southern Leyte State University Home">
+          <a href="index.html" class="footer-slsu-link" aria-label="Southern Leyte State University — BS AI Home">
             <img
               src="assets/images/slsu-logo.png"
               alt="Southern Leyte State University Official Logo"
@@ -359,53 +361,73 @@
               height="180"
             >
           </a>
-          <p class="footer-program-identity">
-            <strong>BS AI</strong> — Bachelor of Science in Artificial Intelligence
-          </p>
-          <p class="footer-website">
-            Official University Website:
-            <a href="https://southernleytestateu.edu.ph" target="_blank" rel="noopener noreferrer">southernleytestateu.edu.ph</a>
-          </p>
+          <p class="footer-program-kicker">Proposed degree &middot; BS AI</p>
+          <p class="footer-program-title">Bachelor of Science in Artificial Intelligence</p>
+          <a href="https://southernleytestateu.edu.ph" target="_blank" rel="noopener noreferrer" class="footer-website-link">
+            <span>southernleytestateu.edu.ph</span>
+            <svg class="footer-ext-icon" width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M4 10L10 4M10 4H5.25M10 4V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
+          </a>
         </div>
 
-        <div class="footer-nav-col">
-          <h2 class="footer-col-title">Quick Navigation</h2>
-          <ul class="footer-nav-list">
-            <li><a href="index.html#hero">Home</a></li>
-            <li><a href="index.html#program-overview">About the Program</a></li>
-            <li><a href="index.html#nlp-experience">AI Demonstration</a></li>
-            <li><a href="index.html#curriculum">Curriculum</a></li>
-            <li><a href="index.html#careers">Careers</a></li>
-            <li><a href="about.html" aria-current="page">About Us</a></li>
-            <li><button type="button" class="footer-text-btn" data-open-admission-modal>Admission Information</button></li>
-          </ul>
-        </div>
+        <!-- Region B: Unified Navigation -->
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <h2 class="footer-col-title">Explore the program</h2>
+          <div class="footer-nav-columns">
+            <ul class="footer-nav-list">
+              <li><a href="index.html#hero">Home</a></li>
+              <li><a href="index.html#program-overview">About the Program</a></li>
+              <li><a href="index.html#nlp-experience">AI Experience</a></li>
+              <li><a href="index.html#curriculum">Curriculum</a></li>
+            </ul>
+            <ul class="footer-nav-list">
+              <li><a href="index.html#careers">Careers</a></li>
+              <li><button type="button" class="footer-text-btn" data-open-admission-modal>Admission Information</button></li>
+              <li><a href="about.html" class="is-current" aria-current="page">About Us</a></li>
+            </ul>
+          </div>
+        </nav>
 
+        <!-- Region C: Creative Attribution -->
         <div class="footer-agency-col">
-          <h2 class="footer-col-title">Campaign Design Partner</h2>
-          <a href="about.html" class="agency-credit" aria-label="BREAKPOINT Creative Design Agency">
-            <img
-              src="assets/images/breakpoint-logo.png"
-              alt="BREAKPOINT Creative Design Agency Logo"
-              class="footer-breakpoint-logo"
-              width="1254"
-              height="1254"
-            >
-            <span class="agency-credit__text">
-              <strong>Designed by BREAKPOINT</strong>
-              <span>Creative Design Agency · Where Logic Meets Creativity</span>
+          <h2 class="footer-col-title">Design partner</h2>
+          <div class="footer-agency-lockup">
+            <span class="footer-breakpoint-badge">
+              <img
+                src="assets/images/breakpoint-logo.png"
+                alt="BREAKPOINT Creative Design Agency Logo"
+                class="footer-breakpoint-logo"
+                width="1254"
+                height="1254"
+              >
             </span>
+            <div class="footer-agency-meta">
+              <p class="footer-agency-name">BREAKPOINT</p>
+              <p class="footer-agency-sub">Creative Design Agency</p>
+            </div>
+          </div>
+          <p class="footer-agency-tagline">Where Logic Meets Creativity.</p>
+          <a href="#agency-team" class="footer-agency-link">
+            <span>Meet the studio team</span>
+            <svg class="footer-link-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
           </a>
         </div>
       </div>
 
+      <!-- Layer 02: Compact Closing Utility Row -->
       <div class="footer-bottom">
-        <p class="footer-prototype-notice">
-          Academic Design Prototype Notice: This website is an academic branding and promotional campaign prototype created by BREAKPOINT Creative Design Agency for Southern Leyte State University's proposed BS AI program. It is not an official university admissions or enrollment portal.
-        </p>
         <p class="footer-copyright">
-          &copy; <span id="currentYear">2026</span> BREAKPOINT Creative Design Agency · Academic Campaign Prototype
+          &copy; <span id="currentYear">2026</span> BREAKPOINT Creative Design Agency
         </p>
+        <a href="#main-content" class="footer-top-btn" id="backToTopBtn">
+          <span>Back to top</span>
+          <svg class="footer-top-btn__icon" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 13V3M8 3L4 7M8 3L12 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>

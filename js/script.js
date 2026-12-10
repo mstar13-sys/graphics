@@ -491,6 +491,9 @@
               { x: 6.0, y: 86 },
               { x: 7.5, y: 93 }
             ],
+            predictRaw: function (x) {
+              return Math.min(98, 52 + 5.5 * x);
+            },
             predict: function (x) {
               return Math.min(98, Math.round(52 + 5.5 * x));
             },
@@ -518,6 +521,9 @@
               { x: 6.0, y: 101 },
               { x: 7.5, y: 120 }
             ],
+            predictRaw: function (x) {
+              return 12 + 14.5 * x;
+            },
             predict: function (x) {
               return Math.round(12 + 14.5 * x);
             },
@@ -545,6 +551,9 @@
               { x: 6.0, y: 90 },
               { x: 7.5, y: 92 }
             ],
+            predictRaw: function (x) {
+              return 58 + 36 * (1 - Math.exp(-0.42 * x));
+            },
             predict: function (x) {
               return Math.round(58 + 36 * (1 - Math.exp(-0.42 * x)));
             },
@@ -749,16 +758,17 @@
         return padT + plotH - ((clamped - sample.minY) / (sample.maxY - sample.minY)) * plotH;
       }
 
-      /* Build smooth polyline path across domain range */
+      /* Build smooth unrounded polyline path across domain range */
       const curvePts = [];
-      for (let i = 0; i <= 28; i++) {
-        const xv = sample.minX + ((sample.maxX - sample.minX) * i) / 28;
-        const yv = sample.predict(xv);
-        curvePts.push(mapX(xv).toFixed(1) + "," + mapY(yv).toFixed(1));
+      for (let i = 0; i <= 36; i++) {
+        const xv = sample.minX + ((sample.maxX - sample.minX) * i) / 36;
+        const yv = sample.predictRaw ? sample.predictRaw(xv) : sample.predict(xv);
+        curvePts.push(mapX(xv).toFixed(2) + "," + mapY(yv).toFixed(2));
       }
 
+      const rawY = sample.predictRaw ? sample.predictRaw(currentX) : predictedY;
       const px = mapX(currentX);
-      const py = mapY(predictedY);
+      const py = mapY(rawY);
       const midY = Math.round((sample.minY + sample.maxY) / 2);
 
       const dotsHtml = sample.points
@@ -767,12 +777,17 @@
         })
         .join("");
 
-      const badgeX = px > w - 92 ? px - 74 : px + 10;
-      const badgeY = py < 40 ? py + 14 : py - 10;
+      const labelText = predictedY + " " + sample.yUnit;
+      const pillW = Math.max(46, labelText.length * 6.8 + 12);
+      const placeLeft = px > padL + pillW + 18;
+      const pillX = placeLeft ? px - pillW - 10 : px + 10;
+      const pillY = py < padT + 26 ? py + 8 : py - 24;
+      const textX = pillX + pillW / 2;
+      const textY = pillY + 13.5;
 
       return (
         '<svg class="ai-chart-svg" viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Illustrative trend chart mapping ' +
-        sample.xLabel + " to " + sample.yLabel + '. Highlighted estimate: ' + predictedY + " " + sample.yUnit + " at " + currentX + " " + sample.xUnit + '">' +
+        sample.xLabel + " to " + sample.yLabel + '. Highlighted estimate: ' + labelText + " at " + currentX + " " + sample.xUnit + '">' +
         /* Horizontal Gridlines */
         '<g stroke="rgba(11,29,58,0.1)" stroke-width="1">' +
         '<line x1="' + padL + '" y1="' + padT + '" x2="' + (w - padR) + '" y2="' + padT + '"/>' +
@@ -789,15 +804,16 @@
         '<text x="' + (padL + plotW / 2).toFixed(1) + '" y="' + (h - 6) + '" text-anchor="middle" font-weight="600">' + sample.xLabel + " (" + sample.xUnit + ")</text>" +
         "</g>" +
         /* Trend Curve */
-        '<polyline points="' + curvePts.join(" ") + '" fill="none" stroke="#005BCB" stroke-width="2.25"/>' +
+        '<polyline points="' + curvePts.join(" ") + '" fill="none" stroke="#005BCB" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>' +
         /* Historical Observations */
         dotsHtml +
         /* Active Projection Crosshairs */
         '<line x1="' + px.toFixed(1) + '" y1="' + (padT + plotH) + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#005BCB" stroke-width="1.25" stroke-dasharray="4 3"/>' +
         '<line x1="' + padL + '" y1="' + py.toFixed(1) + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#005BCB" stroke-width="1.25" stroke-dasharray="4 3"/>' +
-        /* Highlighted Prediction Node */
-        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6.5" fill="#FFFFFF" stroke="#005BCB" stroke-width="2.5"/>' +
-        '<text x="' + badgeX.toFixed(1) + '" y="' + badgeY.toFixed(1) + '" fill="#005BCB" font-family="Source Sans 3, sans-serif" font-size="11.5" font-weight="700">' + predictedY + " " + sample.yUnit + "</text>" +
+        /* Highlighted Prediction Node & Crisp Value Pill */
+        '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="6" fill="#FFFFFF" stroke="#005BCB" stroke-width="2.5"/>' +
+        '<rect x="' + pillX.toFixed(1) + '" y="' + pillY.toFixed(1) + '" width="' + pillW.toFixed(1) + '" height="19" rx="3" fill="#FFFFFF" stroke="#005BCB" stroke-width="1"/>' +
+        '<text x="' + textX.toFixed(1) + '" y="' + textY.toFixed(1) + '" text-anchor="middle" fill="#005BCB" font-family="Source Sans 3, sans-serif" font-size="11" font-weight="700">' + labelText + "</text>" +
         "</svg>"
       );
     }
@@ -1397,12 +1413,23 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Footer Year & Initialization
+     10. Footer Year, Back to Top & Initialization
      ------------------------------------------------------------------------ */
-  function initFooterYear() {
+  function initFooterUtilities() {
     const yearEl = document.getElementById("currentYear");
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    const backToTopBtn = document.getElementById("backToTopBtn");
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion ? "auto" : "smooth"
+        });
+      });
     }
   }
 
@@ -1416,6 +1443,6 @@
     initCareers();
     initAdmissionModal();
     initScrollReveals();
-    initFooterYear();
+    initFooterUtilities();
   });
 })();
