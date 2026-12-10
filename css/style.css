@@ -2314,107 +2314,117 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
   color: var(--color-slate);
 }
 
-/* Team Showcase — Asymmetrical Editorial Grid */
+/* Team Showcase — Editorial Studio Portrait Collection */
 .section--team {
-  background-color: var(--color-offwhite);
+  background-color: var(--color-white);
   border-top: 1px solid var(--border-subtle);
 }
 
 .team-header {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(24px, 3vw, 48px);
-  align-items: end;
-  margin-bottom: var(--space-8);
+  max-width: 680px;
+  margin-bottom: clamp(32px, 4vw, 48px);
 }
 
-.team-header > div {
-  grid-column: 1 / span 6;
+.team-header .section-heading {
+  margin-bottom: 14px;
 }
 
-.team-header__note {
-  grid-column: 7 / span 6;
-  font-size: 0.96875rem;
+.team-header__intro {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
   color: var(--color-slate);
-  line-height: 1.7;
+  max-width: 66ch;
+  text-wrap: pretty;
 }
 
-.team-grid {
+.studio-team-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-6) clamp(24px, 3.5vw, 48px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
 }
 
-.member-entry {
-  grid-column: span 6;
-  background-color: var(--color-white);
-  border: 1px solid var(--border-subtle);
-  border-top: 2px solid var(--color-navy);
-  display: grid;
-  grid-template-columns: 152px minmax(0, 1fr);
-  transition: border-top-color var(--duration-fast) ease;
+.team-member {
+  display: block;
 }
 
-.member-entry:hover {
-  border-top-color: var(--color-royal);
-}
-
-.member-entry--offset {
-  margin-top: var(--space-4);
-}
-
-.member-logo-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3);
-  background-color: var(--color-offwhite);
-  border-right: 1px solid var(--border-subtle);
-}
-
-.member-personal-logo {
-  width: 88px;
-  height: 88px;
-}
-
-.member-index {
-  position: absolute;
-  top: 12px;
-  left: 14px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--color-slate);
-  letter-spacing: 0.06em;
-}
-
-.member-content {
-  padding: var(--space-3) var(--space-4);
+.team-member__figure {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
 }
 
-.member-role {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--color-royal);
-  margin-bottom: 6px;
+.team-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: #F2F5F9;
+  border: 1px solid rgba(11, 29, 58, 0.08);
+  transition: border-color 0.3s ease;
 }
 
-.member-name {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
+.team-portrait__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-member__caption {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.team-member__rule {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-blue);
+  margin-bottom: 11px;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.team-member__name {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: var(--color-navy);
-  margin-bottom: 12px;
+  margin: 0 0 4px;
 }
 
-.member-bio {
-  font-size: 0.925rem;
-  line-height: 1.68;
+.team-member__role {
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
   color: var(--color-slate);
+  margin: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .team-member:hover .team-portrait {
+    border-color: rgba(0, 91, 203, 0.28);
+  }
+
+  .team-member:hover .team-portrait__img {
+    transform: scale(1.022);
+  }
+
+  .team-member:hover .team-member__rule {
+    width: 38px;
+  }
 }
 
 /* ==========================================================================
@@ -3053,17 +3063,13 @@ html.js-motion .reveal-fade.is-in-view {
   .ai-connector__svg--mobile {
     display: block;
   }
-
-  .member-entry {
-    grid-column: span 12;
-  }
-
-  .member-entry--offset {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 1023px) {
+  .studio-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
   .hero {
     min-height: auto;
     padding-block: 56px 64px;
@@ -3136,8 +3142,7 @@ html.js-motion .reveal-fade.is-in-view {
   .careers-grid,
   .admission-grid,
   .about-hero-grid,
-  .philosophy-layout,
-  .team-header {
+  .philosophy-layout {
     grid-template-columns: 1fr;
     row-gap: var(--space-4);
   }
@@ -3157,9 +3162,7 @@ html.js-motion .reveal-fade.is-in-view {
   .about-hero-content,
   .about-hero-mark,
   .philosophy-intro,
-  .philosophy-pillars,
-  .team-header > div,
-  .team-header__note {
+  .philosophy-pillars {
     grid-column: 1 / -1;
   }
 
@@ -3373,14 +3376,25 @@ html.js-motion .reveal-fade.is-in-view {
     padding: 0 12px 24px 12px;
   }
 
-  .member-entry {
-    grid-template-columns: 1fr;
+  .studio-team-grid {
+    gap: 24px 14px;
   }
 
-  .member-logo-stage {
-    border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
-    padding: var(--space-4);
+  .team-member__caption {
+    padding-top: 12px;
+  }
+
+  .team-member__rule {
+    width: 18px;
+    margin-bottom: 9px;
+  }
+
+  .team-member__name {
+    font-size: 1rem;
+  }
+
+  .team-member__role {
+    font-size: 0.8125rem;
   }
 
   .site-footer {
@@ -3414,6 +3428,15 @@ html.js-motion .reveal-fade.is-in-view {
 }
 
 @media (max-width: 359px) {
+  .studio-team-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .team-member__name {
+    font-size: 1.0625rem;
+  }
+
   .footer-nav-columns {
     grid-template-columns: 1fr;
     row-gap: 6px;
