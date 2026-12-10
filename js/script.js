@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SLSU BS AI–NLP — Interactive Motion & UI System (Vanilla JS)
+   SLSU BS AI — Interactive Motion & UI System (Vanilla JS)
    Designed & Developed by BREAKPOINT Creative Design Agency
    ========================================================================== */
 
@@ -452,28 +452,28 @@
       },
       {
         index: "02 / 06",
-        label: "Machine Learning",
-        caption: "Statistical modeling, decision boundaries, empirical generalization, and evaluation methodology."
+        label: "Machine Learning & Data Science",
+        caption: "Statistical modeling, decision boundaries, empirical generalization, and data-driven evaluation."
       },
       {
         index: "03 / 06",
         label: "Natural Language Processing",
-        caption: "Syntactic parsing, token representation, semantic embeddings, and multilingual language modeling."
+        caption: "Syntactic parsing, token representation, semantic embeddings, and multilingual text analysis."
       },
       {
         index: "04 / 06",
-        label: "Deep Learning",
-        caption: "Multi-layer neural topologies, gradient optimization, and hierarchical representation learning."
+        label: "Deep Learning & Computer Vision",
+        caption: "Multi-layer neural topologies, visual perception, gradient optimization, and representation learning."
       },
       {
         index: "05 / 06",
-        label: "Generative AI & LLMs",
-        caption: "Transformer self-attention matrices, contextual token generation, and retrieval-augmented systems."
+        label: "Generative AI & Intelligent Systems",
+        caption: "Transformer self-attention matrices, generative architectures, and applied intelligent systems."
       },
       {
         index: "06 / 06",
         label: "Responsible AI & Ethics",
-        caption: "Balanced governance axes for fairness auditing, linguistic inclusivity, privacy, and human oversight."
+        caption: "Balanced governance axes for fairness auditing, transparency, privacy, and human oversight."
       }
     ];
 
@@ -582,7 +582,7 @@
         domain: "Systems & Architecture",
         title: "AI Engineer",
         description:
-          "Designs, integrates, and deploys intelligent software architectures that bring reasoning, decision support, and automated language capabilities into production environments.",
+          "Designs, integrates, and deploys intelligent software architectures that bring reasoning, decision support, perception, and automation into production environments.",
         skills: [
           "System Architecture & Software Engineering",
           "Model Integration & API Orchestration",
@@ -590,21 +590,8 @@
           "Responsible Deployment Practices"
         ]
       },
-      "nlp-engineer": {
-        index: "Pathway 02",
-        domain: "Language Technology",
-        title: "NLP Engineer",
-        description:
-          "Specializes in building computational pipelines for text classification, information extraction, semantic search, speech-to-text integration, and multilingual language understanding.",
-        skills: [
-          "Tokenization & Computational Linguistics",
-          "Semantic Embeddings & Information Retrieval",
-          "Multilingual & Regional Text Processing",
-          "Transformer Fine-Tuning & Evaluation"
-        ]
-      },
       "ml-engineer": {
-        index: "Pathway 03",
+        index: "Pathway 02",
         domain: "Modeling & Infrastructure",
         title: "Machine Learning Engineer",
         description:
@@ -616,29 +603,42 @@
           "Scalable Inference Engineering"
         ]
       },
-      "ai-app-dev": {
-        index: "Pathway 04",
-        domain: "Product Engineering",
-        title: "AI Application Developer",
+      "cv-engineer": {
+        index: "Pathway 03",
+        domain: "Perception & Visual AI",
+        title: "Computer Vision Engineer",
         description:
-          "Crafts intuitive web, mobile, and enterprise software products powered by conversational interfaces, intelligent document workflows, and assistive language tools.",
+          "Builds neural perception systems for image classification, object detection, spatial understanding, and visual quality analysis across industry and research domains.",
         skills: [
-          "Full-Stack Application Development",
-          "Conversational UX & Prompt Architecture",
-          "Retrieval-Augmented Workflows",
-          "Human-Centered Interaction Design"
+          "Convolutional & Vision Transformer Models",
+          "Image Processing & Spatial Analysis",
+          "Real-Time Inference Optimization",
+          "Multimodal Sensor Integration"
         ]
       },
-      "lang-researcher": {
+      "nlp-engineer": {
+        index: "Pathway 04",
+        domain: "Language Systems",
+        title: "NLP Engineer",
+        description:
+          "Develops computational pipelines for text classification, information extraction, semantic search, and multilingual language understanding within broader AI products.",
+        skills: [
+          "Tokenization & Text Representation",
+          "Semantic Embeddings & Information Retrieval",
+          "Multilingual & Regional Text Processing",
+          "Language Model Adaptation & Evaluation"
+        ]
+      },
+      "ai-researcher": {
         index: "Pathway 05",
         domain: "Academic & Applied Research",
-        title: "Language Technology Researcher",
+        title: "AI Research Scientist",
         description:
-          "Investigates open scientific questions in computational linguistics, neural interpretability, and digital preservation of under-resourced and Philippine regional languages.",
+          "Investigates open scientific questions in machine learning theory, neural interpretability, multimodal reasoning, and socially responsible artificial intelligence.",
         skills: [
           "Experimental Research & Technical Writing",
-          "Corpus Construction & Annotation",
-          "Linguistic Analysis & Evaluation Benchmarks",
+          "Algorithm Design & Mathematical Modeling",
+          "Benchmarking & Model Interpretability",
           "Ethical AI & Fairness Analysis"
         ]
       },
@@ -647,10 +647,10 @@
         domain: "Analytics & Decision Science",
         title: "Data Scientist",
         description:
-          "Extracts actionable insights from structured records and unstructured text corpora—combining statistical inference, predictive modeling, and clear analytical storytelling.",
+          "Extracts actionable insights from structured and unstructured datasets—combining statistical inference, predictive modeling, and clear analytical storytelling.",
         skills: [
           "Probability, Statistics & Hypothesis Testing",
-          "Unstructured Text Mining & Topic Modeling",
+          "Predictive Analytics & Pattern Discovery",
           "Exploratory Data Analysis & Visualization",
           "Domain-Informed Decision Modeling"
         ]

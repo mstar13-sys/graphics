@@ -1,32 +1,41 @@
 /* ==========================================================================
-   SLSU BS AI–NLP — Academic Editorial Design System
+   SLSU BS AI — Institutional Academic Design System
    Designed & Developed by BREAKPOINT Creative Design Agency
    ========================================================================== */
 
 :root {
-  /* Strict Brand Palette */
+  /* Unified Institutional Color Palette */
   --color-navy: #0B1D3A;
-  --color-royal: #2563EB;
-  --color-royal-dark: #1D4ED8;
-  --color-institutional-blue: #005BCB;
+  --color-blue: #005BCB;
+  --color-blue-dark: #0047A3;
   --color-white: #FFFFFF;
-  --color-offwhite: #F7F8FA;
-  --color-hero-bg: #F5F8FC;
-  --color-slate: #64748B;
-  --color-hero-body: #475569;
+  --color-surface: #F5F8FC;
+  --color-text-muted: #475569;
+  --color-border: #D5DEE8;
+
+  /* Semantic Aliases (Backward Compatibility Across Pages) */
+  --color-royal: var(--color-blue);
+  --color-royal-dark: var(--color-blue-dark);
+  --color-institutional-blue: var(--color-blue);
+  --color-offwhite: var(--color-surface);
+  --color-hero-bg: var(--color-surface);
+  --color-slate: var(--color-text-muted);
+  --color-hero-body: var(--color-text-muted);
+  --color-hero-border: var(--color-border);
 
   /* Hairlines & Structural Dividers */
-  --border-subtle: rgba(11, 29, 58, 0.1);
+  --border-subtle: var(--color-border);
   --border-strong: rgba(11, 29, 58, 0.22);
-  --border-light: rgba(255, 255, 255, 0.16);
-  --color-hero-border: #D5DEE8;
+  --border-light: rgba(255, 255, 255, 0.18);
 
-  /* Typography */
-  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Typography — Editorial Serif & Institutional Sans */
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* 8-Point Spacing Scale */
+  /* Standardized Spacing Scale (4px–96px) */
+  --space-05: 4px;
   --space-1: 8px;
+  --space-15: 12px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
@@ -35,9 +44,9 @@
   --space-8: 64px;
   --space-10: 80px;
   --space-12: 96px;
-  --space-16: 128px;
 
-  /* Layout Metrics */
+  /* Geometry & Layout Metrics */
+  --radius-sm: 6px;
   --container-max: 1440px;
   --container-pad: clamp(24px, 4.5vw, 72px);
   --header-height: 84px;
@@ -186,13 +195,14 @@ ul {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 14px 24px;
+  min-height: 48px;
+  padding: 14px 26px;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 0.9375rem;
+  font-size: 0.96875rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   line-height: 1;
   cursor: pointer;
   background-color: transparent;
@@ -227,14 +237,14 @@ ul {
 
 .btn--outline {
   background-color: var(--color-white);
-  border-color: var(--border-strong);
+  border-color: var(--color-border);
   color: var(--color-navy);
 }
 
 .btn--outline:hover,
 .btn--outline:focus-visible {
   border-color: var(--color-navy);
-  background-color: var(--color-offwhite);
+  background-color: var(--color-surface);
 }
 
 .btn--nav {
@@ -347,10 +357,10 @@ ul {
   display: inline-flex;
   align-items: center;
   height: 100%;
-  font-size: 0.9375rem;
+  font-size: 0.96875rem;
   font-weight: 500;
   color: var(--color-hero-body);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   transition: color var(--duration-fast) var(--ease-editorial);
 }
 
@@ -361,7 +371,7 @@ ul {
 }
 
 .nav-link.is-active {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Fallback underline when JS is disabled */
@@ -498,9 +508,10 @@ html:not(.js-enabled) .nav-link.is-active::after {
 }
 
 .mobile-drawer__close {
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--border-subtle);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background-color: var(--color-white);
   font-size: 1.5rem;
   line-height: 1;
@@ -622,8 +633,8 @@ html:not(.js-enabled) .nav-link.is-active::after {
 }
 
 .kicker-text {
-  font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
-  font-weight: 500;
+  font-size: clamp(0.96875rem, 1.18vw, 1.0625rem);
+  font-weight: 600;
   color: #1E293B;
   letter-spacing: -0.005em;
 }
@@ -631,8 +642,8 @@ html:not(.js-enabled) .nav-link.is-active::after {
 .hero-title {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2.25rem, 4.75vw, 4.5rem);
-  line-height: 1.09;
+  font-size: clamp(2.5rem, 5.1vw, 4.75rem);
+  line-height: 1.07;
   letter-spacing: -0.025em;
   color: var(--color-navy);
   margin-bottom: 24px;
@@ -645,12 +656,14 @@ html:not(.js-enabled) .nav-link.is-active::after {
 
 .hero-accent {
   color: var(--color-institutional-blue);
+  font-style: italic;
+  font-weight: 700;
   display: inline;
 }
 
 .hero-description {
-  max-width: 512px;
-  font-size: clamp(1rem, 1.18vw, 1.125rem);
+  max-width: 530px;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
   font-weight: 400;
   line-height: 1.65;
   color: var(--color-hero-body);
@@ -699,8 +712,8 @@ html:not(.js-enabled) .nav-link.is-active::after {
 }
 
 .degree-meta-item dt {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.78125rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-hero-body);
@@ -708,8 +721,8 @@ html:not(.js-enabled) .nav-link.is-active::after {
 }
 
 .degree-meta-item dd {
-  font-size: 0.96875rem;
-  font-weight: 700;
+  font-size: 1.03125rem;
+  font-weight: 600;
   color: var(--color-navy);
   line-height: 1.4;
 }
@@ -858,7 +871,7 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
    ========================================================================== */
 
 .section {
-  padding-block: clamp(72px, 9vw, 120px);
+  padding-block: clamp(64px, 7.5vw, 96px);
 }
 
 .section-rule {
@@ -869,55 +882,73 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   transform-origin: left center;
 }
 
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-2);
+}
+
+.section-kicker .kicker-rule {
+  width: 28px;
+}
+
+.section-kicker .section-index {
+  margin-bottom: 0;
+}
+
+.section-kicker--light .kicker-rule {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
 .section-index {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-royal);
+  color: var(--color-blue);
   margin-bottom: var(--space-2);
 }
 
 .section-index--light {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .section-heading {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2rem, 3.2vw, 3rem);
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.125rem, 3.2vw, 2.875rem);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
   color: var(--color-navy);
 }
 
 .lead-paragraph {
-  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
-  line-height: 1.68;
+  font-size: clamp(1.125rem, 1.3vw, 1.21875rem);
+  line-height: 1.65;
   color: var(--color-navy);
   font-weight: 500;
 }
 
 .body-paragraph {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: var(--color-slate);
+  font-size: 1.03125rem;
+  line-height: 1.72;
+  color: var(--color-text-muted);
 }
 
 /* ==========================================================================
-   SECTION 01 — ABOUT THE PROGRAM (Institutional Two-Column Layout)
+   SECTION 01 — ABOUT THE PROGRAM (Open Academic Two-Column Layout)
    ========================================================================== */
 
 .section--overview {
   background-color: var(--color-white);
-  padding-block: clamp(72px, 8.5vw, 112px);
 }
 
 .overview-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(32px, 4.5vw, 72px);
-  row-gap: var(--space-5);
+  column-gap: clamp(32px, 5vw, 80px);
+  row-gap: var(--space-4);
   align-items: start;
 }
 
@@ -927,43 +958,41 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
 
 .program-logo-stage {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: var(--space-05);
   margin-bottom: var(--space-4);
-  padding: clamp(28px, 3.2vw, 40px) clamp(24px, 2.8vw, 36px);
-  background-color: var(--color-hero-bg);
-  border: 1px solid var(--color-hero-border);
-  border-radius: 6px;
 }
 
 .program-logo-img {
   width: 100%;
-  max-width: 396px;
+  max-width: 400px;
   height: auto;
 }
 
 .overview-facts {
-  border-top: 1px solid var(--color-hero-border);
+  border-top: 1px solid var(--color-border);
+  max-width: 400px;
 }
 
 .overview-fact {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--color-hero-border);
+  gap: var(--space-05);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .overview-fact dt {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.78125rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-hero-body);
+  color: var(--color-text-muted);
 }
 
 .overview-fact dd {
-  font-size: 0.96875rem;
+  font-size: 1.03125rem;
   font-weight: 600;
   color: var(--color-navy);
   line-height: 1.4;
@@ -973,67 +1002,46 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   grid-column: 6 / span 7;
 }
 
-.overview-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: var(--space-2);
-}
-
-.overview-kicker .section-index {
-  margin-bottom: 0;
-  color: var(--color-institutional-blue);
-}
-
 .overview-body .section-heading {
-  font-size: clamp(2rem, 3.1vw, 2.85rem);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
   margin-bottom: var(--space-3);
 }
 
 .overview-body .lead-paragraph {
-  max-width: 64ch;
-  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
-  line-height: 1.68;
-  color: var(--color-navy);
-  font-weight: 500;
-  margin-bottom: 20px;
+  max-width: 60ch;
+  margin-bottom: var(--space-2);
 }
 
 .overview-body .body-paragraph {
-  max-width: 64ch;
-  font-size: 1rem;
-  line-height: 1.72;
-  color: var(--color-hero-body);
-  margin-bottom: var(--space-6);
+  max-width: 60ch;
 }
 
 .overview-pillars {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 2.5vw, 32px);
+  gap: clamp(24px, 3.5vw, 48px);
+  margin-top: clamp(48px, 5vw, 64px);
 }
 
 .pillar-rule {
   width: 100%;
   height: 1px;
-  background-color: var(--color-hero-border);
+  background-color: var(--color-border);
   margin-bottom: var(--space-2);
   transform-origin: left center;
 }
 
 .pillar-num {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-size: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--color-institutional-blue);
+  letter-spacing: 0.06em;
+  color: var(--color-blue);
   margin-bottom: var(--space-1);
 }
 
 .pillar-title {
-  font-size: 1rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   color: var(--color-navy);
   line-height: 1.35;
@@ -1041,9 +1049,9 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
 }
 
 .pillar-text {
-  font-size: 0.90625rem;
+  font-size: 1rem;
   line-height: 1.65;
-  color: var(--color-hero-body);
+  color: var(--color-text-muted);
 }
 
 /* ==========================================================================
@@ -1115,11 +1123,13 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   align-items: center;
   gap: 14px;
   width: 100%;
+  min-height: 52px;
   padding: 16px 20px;
   text-align: left;
   background-color: var(--color-white);
   border: 1px solid var(--border-subtle);
   border-bottom: 2px solid transparent;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   transition:
     border-color var(--duration-fast) var(--ease-editorial),
@@ -1177,6 +1187,7 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   background-color: var(--color-white);
   border: 1px solid var(--border-subtle);
   border-top: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
   padding: var(--space-3);
 }
 
@@ -1245,6 +1256,7 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-top: 2px solid var(--color-royal);
+  border-radius: 4px;
   background-color: var(--color-offwhite);
   min-width: 78px;
 }
@@ -1339,6 +1351,14 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   margin-bottom: var(--space-6);
 }
 
+.curriculum-intro {
+  max-width: 64ch;
+  margin-top: var(--space-2);
+  font-size: 1.03125rem;
+  line-height: 1.68;
+  color: var(--color-text-muted);
+}
+
 .curriculum-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1357,6 +1377,7 @@ html.js-motion.hero-anim-ready .circuit-node--delay-2 {
   background-color: var(--color-offwhite);
   border: 1px solid var(--border-subtle);
   border-top: 2px solid var(--color-navy);
+  border-radius: var(--radius-sm);
 }
 
 .diagram-meta {
@@ -1545,12 +1566,12 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
   max-width: 640px;
 }
 
-.accordion-focus {
+.accordion-panel__inner .accordion-focus {
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px solid var(--border-subtle);
-  font-size: 0.84rem !important;
-  color: var(--color-navy) !important;
+  font-size: 0.875rem;
+  color: var(--color-navy);
 }
 
 /* ==========================================================================
@@ -1662,6 +1683,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
   background-color: var(--color-white);
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--color-navy);
+  border-radius: var(--radius-sm);
   padding: clamp(28px, 3.5vw, 48px);
 }
 
@@ -1743,7 +1765,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
 .section--admission {
   background-color: var(--color-navy);
   color: var(--color-white);
-  padding-block: clamp(72px, 8vw, 108px);
+  padding-block: clamp(64px, 7.5vw, 96px);
 }
 
 .admission-grid {
@@ -1760,9 +1782,9 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
 .admission-heading {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.125rem, 3.2vw, 2.875rem);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
   color: var(--color-white);
   margin-bottom: var(--space-3);
 }
@@ -1771,7 +1793,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
   max-width: 560px;
   font-size: 1.0625rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.84);
 }
 
 .admission-action {
@@ -1784,7 +1806,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
 
 .admission-note {
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.74);
 }
 
 /* ==========================================================================
@@ -2138,6 +2160,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
   gap: 16px;
   padding: 16px;
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   background-color: var(--color-offwhite);
   transition: border-color var(--duration-fast) ease;
 }
@@ -2226,6 +2249,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
   background-color: var(--color-white);
   border: 1px solid var(--border-strong);
   border-top: 3px solid var(--color-royal);
+  border-radius: var(--radius-sm);
   animation: modalRiseIn 320ms var(--ease-editorial) forwards;
 }
 
@@ -2254,12 +2278,13 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
 }
 
 .modal-close {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   background-color: var(--color-white);
   color: var(--color-navy);
   cursor: pointer;
@@ -2340,6 +2365,7 @@ html.js-enabled .accordion-item.is-open .accordion-panel__inner {
 .qr-card {
   padding: var(--space-3);
   border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
   background-color: var(--color-offwhite);
   text-align: center;
   margin-bottom: var(--space-2);
@@ -2621,17 +2647,36 @@ html.js-motion .reveal-fade.is-in-view {
     justify-content: flex-start;
   }
 
-  .overview-pillars,
-  .nlp-selector-list {
-    grid-template-columns: 1fr;
+  .overview-body {
+    order: 1;
   }
 
   .overview-aside {
-    max-width: 520px;
+    order: 2;
+    max-width: 460px;
+  }
+
+  .program-logo-stage {
+    padding-top: 0;
+    margin-bottom: var(--space-3);
   }
 
   .program-logo-img {
-    max-width: 340px;
+    max-width: 320px;
+  }
+
+  .overview-facts {
+    max-width: 100%;
+  }
+
+  .overview-pillars {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+
+  .nlp-selector-list {
+    grid-template-columns: 1fr;
   }
 
   .curriculum-visual-col,
